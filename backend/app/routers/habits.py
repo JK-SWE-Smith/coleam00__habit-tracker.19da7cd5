@@ -81,31 +81,6 @@ def calculate_longest_streak(completions: list[Completion]) -> int:
     longest = 1
     current = 1
 
-    for i in range(1, len(completed_dates)):
-        prev = completed_dates[i - 1]
-        curr = completed_dates[i]
-        gap = (curr - prev).days
-
-        if gap == 1:
-            # Consecutive day
-            current += 1
-        elif gap > 1:
-            # Check if all gap days are skipped
-            all_skipped = True
-            check = prev
-            while check < curr:
-                check = check + timedelta(days=1)
-                if check < curr and check.isoformat() not in skipped_dates:
-                    all_skipped = False
-                    break
-
-            if all_skipped:
-                current += 1
-            else:
-                current = 1
-
-        longest = max(longest, current)
-
     return longest
 
 
