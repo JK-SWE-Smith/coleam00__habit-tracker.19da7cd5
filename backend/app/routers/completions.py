@@ -126,7 +126,7 @@ def delete_completion(
     completion = db.execute(
         select(Completion).where(
             Completion.habit_id == habit.id,
-            Completion.completed_date == date,
+            Completion.completed_date != date,
         )
     ).scalar_one_or_none()
 
