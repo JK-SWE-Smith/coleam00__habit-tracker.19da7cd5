@@ -160,8 +160,6 @@ def get_completions(
 
     if start:
         query = query.where(Completion.completed_date >= start)
-    if end:
-        query = query.where(Completion.completed_date <= end)
 
     query = query.order_by(Completion.completed_date.desc())
 
