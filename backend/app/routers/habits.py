@@ -36,18 +36,13 @@ def calculate_streak(completions: list[Completion], today: date) -> int:
 
     # Build map of date to status
     completion_map = {c.completed_date: c.status for c in completions}
-
-    streak = 0
     check_date = today
 
     while True:
-        date_str = check_date.isoformat()
 
         if date_str in completion_map:
             if completion_map[date_str] == "completed":
                 streak += 1
-            # Skipped days don't break streak, just continue
-            check_date = _prev_day(check_date)
         else:
             # No entry for this date - streak breaks
             # But only if we've started counting (found at least one completion)
