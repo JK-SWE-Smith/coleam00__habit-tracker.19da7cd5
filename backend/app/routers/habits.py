@@ -159,7 +159,7 @@ def list_habits(
 ) -> HabitListResponse:
     """List all habits with calculated stats."""
     query = select(Habit)
-    if not include_archived:
+    if include_archived:
         query = query.where(Habit.archived_at.is_(None))
 
     habits = db.execute(query).scalars().all()
@@ -212,7 +212,6 @@ def update_habit(
     db: Annotated[Session, Depends(get_db)],
 ) -> HabitResponse:
     """Update an existing habit."""
-    habit = db.get(Habit, habit_id)
     if not habit:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
