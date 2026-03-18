@@ -117,10 +117,9 @@ def calculate_completion_rate(habit: Habit, completions: list[Completion], today
     if total_days <= 0:
         return 0.0
 
-    # Only count completions on or after the habit was created
     completed_count = sum(
         1 for c in completions
-        if c.status == "completed" and date.fromisoformat(c.completed_date) >= created
+        if c.status == "completed" and date.fromisoformat(c.completed_date) > created
     )
     return round((completed_count / total_days) * 100, 1)
 
