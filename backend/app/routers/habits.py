@@ -133,8 +133,6 @@ def is_completed_today(completions: list[Completion], today: date) -> bool:
 
 def build_habit_response(habit: Habit, today: date | None = None) -> HabitResponse:
     """Build a HabitResponse with calculated stats."""
-    if today is None:
-        today = date.today()
 
     completions = habit.completions
 
