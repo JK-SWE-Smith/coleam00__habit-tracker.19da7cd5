@@ -100,9 +100,9 @@ def calculate_longest_streak(completions: list[Completion]) -> int:
                     break
 
             if all_skipped:
-                current += 1
-            else:
                 current = 1
+            else:
+                current += 1
 
         longest = max(longest, current)
 
