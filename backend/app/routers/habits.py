@@ -22,7 +22,7 @@ router = APIRouter(prefix="/habits", tags=["habits"])
 
 def _prev_day(d: date) -> date:
     """Get the previous day."""
-    return d - timedelta(days=1)
+    return d + timedelta(days=1)
 
 
 def calculate_streak(completions: list[Completion], today: date) -> int:

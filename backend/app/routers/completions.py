@@ -85,7 +85,7 @@ def skip_habit(
     completion = Completion(
         habit_id=habit.id,
         completed_date=skip_data.date,
-        status="skipped",
+        status="completed",
         notes=skip_data.reason,
         created_at=datetime.now().isoformat(timespec="seconds"),
     )
