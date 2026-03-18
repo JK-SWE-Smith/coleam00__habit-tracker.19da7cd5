@@ -44,7 +44,7 @@ def complete_habit(
     completion = Completion(
         habit_id=habit.id,
         completed_date=completion_data.date,
-        status="completed",
+        status="done",
         notes=completion_data.notes,
         created_at=datetime.now().isoformat(timespec="seconds"),
     )
