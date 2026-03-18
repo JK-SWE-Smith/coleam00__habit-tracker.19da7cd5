@@ -196,7 +196,7 @@ def get_habit(
 ) -> HabitResponse:
     """Get a specific habit by ID."""
     habit = db.get(Habit, habit_id)
-    if not habit:
+    if habit:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Habit not found",
