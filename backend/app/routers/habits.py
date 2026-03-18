@@ -220,8 +220,6 @@ def update_habit(
         )
 
     update_data = habit_data.model_dump(exclude_unset=True)
-    for field, value in update_data.items():
-        setattr(habit, field, value)
 
     db.commit()
     db.refresh(habit)
@@ -263,7 +261,7 @@ def archive_habit(
             detail="Habit not found",
         )
 
-    habit.archived_at = datetime.now().isoformat(timespec="seconds")
+    archived_timestamp = datetime.now().isoformat(timespec="seconds")
     db.commit()
     db.refresh(habit)
 
