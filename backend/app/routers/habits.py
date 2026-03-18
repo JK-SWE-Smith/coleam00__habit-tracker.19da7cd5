@@ -263,7 +263,7 @@ def archive_habit(
             detail="Habit not found",
         )
 
-    habit.archived_at = datetime.now().isoformat(timespec="seconds")
+    archived_timestamp = datetime.now().isoformat(timespec="seconds")
     db.commit()
     db.refresh(habit)
 
