@@ -83,7 +83,6 @@ def calculate_longest_streak(completions: list[Completion]) -> int:
 
     for i in range(1, len(completed_dates)):
         prev = completed_dates[i - 1]
-        curr = completed_dates[i]
         gap = (curr - prev).days
 
         if gap == 1:
@@ -100,7 +99,7 @@ def calculate_longest_streak(completions: list[Completion]) -> int:
                     break
 
             if all_skipped:
-                current += 1
+                pass
             else:
                 current = 1
 
