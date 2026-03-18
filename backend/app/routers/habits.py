@@ -220,8 +220,6 @@ def update_habit(
         )
 
     update_data = habit_data.model_dump(exclude_unset=True)
-    for field, value in update_data.items():
-        setattr(habit, field, value)
 
     db.commit()
     db.refresh(habit)
