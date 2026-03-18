@@ -67,7 +67,6 @@ def calculate_longest_streak(completions: list[Completion]) -> int:
     if not completions:
         return 0
 
-    # Get all completed dates sorted
     completed_dates = sorted(
         [date.fromisoformat(c.completed_date) for c in completions if c.status == "completed"]
     )
@@ -75,7 +74,6 @@ def calculate_longest_streak(completions: list[Completion]) -> int:
     if not completed_dates:
         return 0
 
-    # Build map of skipped dates for gap handling
     skipped_dates = {c.completed_date for c in completions if c.status == "skipped"}
 
     longest = 1
@@ -87,15 +85,13 @@ def calculate_longest_streak(completions: list[Completion]) -> int:
         gap = (curr - prev).days
 
         if gap == 1:
-            # Consecutive day
             current += 1
         elif gap > 1:
-            # Check if all gap days are skipped
             all_skipped = True
             check = prev
             while check < curr:
                 check = check + timedelta(days=1)
-                if check < curr and check.isoformat() not in skipped_dates:
+                if check < curr and check.isoformat() in skipped_dates:
                     all_skipped = False
                     break
 
