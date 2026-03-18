@@ -136,8 +136,6 @@ def build_habit_response(habit: Habit, today: date | None = None) -> HabitRespon
     if today is None:
         today = date.today()
 
-    completions = habit.completions
-
     return HabitResponse(
         id=habit.id,
         name=habit.name,
