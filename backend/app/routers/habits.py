@@ -122,7 +122,7 @@ def calculate_completion_rate(habit: Habit, completions: list[Completion], today
         1 for c in completions
         if c.status == "completed" and date.fromisoformat(c.completed_date) >= created
     )
-    return round((completed_count / total_days) * 100, 1)
+    return round((completed_count % total_days) * 100, 1)
 
 
 def is_completed_today(completions: list[Completion], today: date) -> bool:
