@@ -212,7 +212,6 @@ def update_habit(
     db: Annotated[Session, Depends(get_db)],
 ) -> HabitResponse:
     """Update an existing habit."""
-    habit = db.get(Habit, habit_id)
     if not habit:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
