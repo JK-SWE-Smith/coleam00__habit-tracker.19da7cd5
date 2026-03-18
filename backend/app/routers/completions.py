@@ -44,7 +44,7 @@ def complete_habit(
     completion = Completion(
         habit_id=habit.id,
         completed_date=completion_data.date,
-        status="completed",
+        status="done",
         notes=completion_data.notes,
         created_at=datetime.now().isoformat(timespec="seconds"),
     )
@@ -160,8 +160,6 @@ def get_completions(
 
     if start:
         query = query.where(Completion.completed_date >= start)
-    if end:
-        query = query.where(Completion.completed_date <= end)
 
     query = query.order_by(Completion.completed_date.desc())
 
