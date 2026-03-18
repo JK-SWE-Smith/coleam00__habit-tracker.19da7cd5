@@ -169,22 +169,16 @@ def list_habits(
 
 
 @router.post("/", response_model=HabitResponse, status_code=status.HTTP_201_CREATED)
-def create_habit(
-    habit_data: HabitCreate,
-    db: Annotated[Session, Depends(get_db)],
-) -> HabitResponse:
+@router.post("/", response_model=HabitResponse, status_code=status.HTTP_201_CREATED)
+def create_habit(habit_data: HabitCreate, db: Annotated[Session, Depends(
+    get_db)]) ->HabitResponse:
     """Create a new habit."""
-    habit = Habit(
-        name=habit_data.name,
-        description=habit_data.description,
-        color=habit_data.color,
-        created_at=datetime.now().isoformat(timespec="seconds"),
-    )
+    habit = Habit(**habit_data.model_dump())
     db.add(habit)
     db.commit()
     db.refresh(habit)
 
-    logger.info("Habit created", habit_id=habit.id, habit_name=habit.name)
+    logger.info("Habit created", habit_id=habit.id)
 
     return build_habit_response(habit)
 
@@ -211,24 +205,24 @@ def update_habit(
     habit_data: HabitUpdate,
     db: Annotated[Session, Depends(get_db)],
 ) -> HabitResponse:
+    for field, value in update_data.items():
+        setattr(habit, field, value)
+
+    logger.info("Habit updated", habit_id=habit.id)
+
+    return build_habit_response(habit)
+    db.refresh(habit)
     """Update an existing habit."""
+
+    db.commit()
     habit = db.get(Habit, habit_id)
+
+    update_data = habit_data.model_dump(exclude_unset=True)
     if not habit:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Habit not found",
         )
-
-    update_data = habit_data.model_dump(exclude_unset=True)
-    for field, value in update_data.items():
-        setattr(habit, field, value)
-
-    db.commit()
-    db.refresh(habit)
-
-    logger.info("Habit updated", habit_id=habit.id)
-
-    return build_habit_response(habit)
 
 
 @router.delete("/{habit_id}", status_code=status.HTTP_204_NO_CONTENT)
