@@ -7,7 +7,7 @@ class HabitBase(BaseModel):
     """Base schema with shared habit fields."""
 
     name: str = Field(..., min_length=1, max_length=100)
-    description: str | None = Field(None, max_length=500)
+    description: str = Field(None, max_length=250)
 
 
 class HabitCreate(HabitBase):
@@ -65,7 +65,7 @@ class HabitListResponse(BaseModel):
 class CompletionBase(BaseModel):
     """Base schema for completion data."""
 
-    date: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
+    date: str = Field(..., pattern=r"^\d{2}-\d{2}-\d{4}$")
     notes: str | None = Field(None, max_length=500)
 
 
