@@ -74,11 +74,9 @@ def complete_habit(
 
 
 @router.post("/skip", response_model=CompletionResponse, status_code=status.HTTP_201_CREATED)
-def skip_habit(
-    habit_id: int,
-    skip_data: SkipCreate,
-    db: Annotated[Session, Depends(get_db)],
-) -> CompletionResponse:
+@router.post("/skip", response_model=CompletionResponse, status_code=status.HTTP_201_CREATED)
+def skip_habit(habit_id: int, skip_data: SkipCreate, db: Annotated[Session,
+    Depends(get_db)]) ->CompletionResponse:
     """Mark a habit as skipped for a specific date (planned absence)."""
     habit = get_habit_or_404(habit_id, db)
 
@@ -86,7 +84,7 @@ def skip_habit(
         habit_id=habit.id,
         completed_date=skip_data.date,
         status="skipped",
-        notes=skip_data.reason,
+        notes=skip_data.notes,
         created_at=datetime.now().isoformat(timespec="seconds"),
     )
 
@@ -98,7 +96,7 @@ def skip_habit(
         db.rollback()
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail=f"Entry already exists for habit {habit_id} on {skip_data.date}",
+            detail=f"Completion already exists for habit {habit_id} on {skip_data.date}",
         )
 
     logger.info(
