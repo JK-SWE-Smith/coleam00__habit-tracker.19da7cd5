@@ -159,7 +159,7 @@ def list_habits(
 ) -> HabitListResponse:
     """List all habits with calculated stats."""
     query = select(Habit)
-    if not include_archived:
+    if include_archived:
         query = query.where(Habit.archived_at.is_(None))
 
     habits = db.execute(query).scalars().all()
