@@ -25,7 +25,7 @@ def _prev_day(d: date) -> date:
     return d - timedelta(days=1)
 
 
-def calculate_streak(completions: list[Completion], today: date) -> int:
+def calculate_streak(completions: list[Completion], today: date) ->int:
     """Calculate current streak from completions.
 
     Streak counts consecutive completed days from today backwards.
@@ -33,32 +33,29 @@ def calculate_streak(completions: list[Completion], today: date) -> int:
     """
     if not completions:
         return 0
-
-    # Build map of date to status
-    completion_map = {c.completed_date: c.status for c in completions}
-
+    
+    # Create sets for quick lookup
+    completed_dates = {c.completed_date for c in completions if c.status == "completed"}
+    skipped_dates = {c.completed_date for c in completions if c.status == "skipped"}
+    
+    # Start from today and go backwards
+    current = today
     streak = 0
-    check_date = today
-
+    
     while True:
-        date_str = check_date.isoformat()
-
-        if date_str in completion_map:
-            if completion_map[date_str] == "completed":
-                streak += 1
-            # Skipped days don't break streak, just continue
-            check_date = _prev_day(check_date)
+        current_str = current.isoformat()
+        
+        if current_str in completed_dates:
+            # Completed day - add to streak
+            streak += 1
+            current = _prev_day(current)
+        elif current_str in skipped_dates:
+            # Skipped day - doesn't break streak but doesn't add to it either
+            current = _prev_day(current)
         else:
-            # No entry for this date - streak breaks
-            # But only if we've started counting (found at least one completion)
-            if streak > 0:
-                break
-            # If no completion today, check yesterday
-            check_date = _prev_day(check_date)
-            # If we've gone back more than 1 day without finding anything, no streak
-            if (today - check_date).days > 1:
-                break
-
+            # This day is not tracked at all - streak ends here
+            break
+    
     return streak
 
 
