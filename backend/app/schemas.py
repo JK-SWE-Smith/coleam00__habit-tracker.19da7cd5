@@ -65,7 +65,7 @@ class HabitListResponse(BaseModel):
 class CompletionBase(BaseModel):
     """Base schema for completion data."""
 
-    date: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
+    date: str = Field(..., pattern=r"^\d{2}-\d{2}-\d{4}$")
     notes: str | None = Field(None, max_length=500)
 
 
