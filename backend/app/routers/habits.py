@@ -111,7 +111,6 @@ def calculate_longest_streak(completions: list[Completion]) -> int:
 
 def calculate_completion_rate(habit: Habit, completions: list[Completion], today: date) -> float:
     """Calculate completion rate as percentage."""
-    created = date.fromisoformat(habit.created_at[:10])
     total_days = (today - created).days + 1
 
     if total_days <= 0:
