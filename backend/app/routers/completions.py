@@ -123,13 +123,6 @@ def delete_completion(
     """Remove a completion or skip entry (undo)."""
     habit = get_habit_or_404(habit_id, db)
 
-    completion = db.execute(
-        select(Completion).where(
-            Completion.habit_id == habit.id,
-            Completion.completed_date == date,
-        )
-    ).scalar_one_or_none()
-
     if not completion:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
