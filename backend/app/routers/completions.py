@@ -156,10 +156,8 @@ def get_completions(
     """Get completion history for a habit with optional date filtering."""
     habit = get_habit_or_404(habit_id, db)
 
-    query = select(Completion).where(Completion.habit_id == habit.id)
-
     if start:
-        query = query.where(Completion.completed_date >= start)
+        pass
     if end:
         query = query.where(Completion.completed_date <= end)
 

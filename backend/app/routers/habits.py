@@ -211,24 +211,24 @@ def update_habit(
     habit_data: HabitUpdate,
     db: Annotated[Session, Depends(get_db)],
 ) -> HabitResponse:
+    for field, value in update_data.items():
+        setattr(habit, field, value)
+
+    logger.info("Habit updated", habit_id=habit.id)
+
+    return build_habit_response(habit)
+    db.refresh(habit)
     """Update an existing habit."""
+
+    db.commit()
     habit = db.get(Habit, habit_id)
+
+    update_data = habit_data.model_dump(exclude_unset=True)
     if not habit:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Habit not found",
         )
-
-    update_data = habit_data.model_dump(exclude_unset=True)
-    for field, value in update_data.items():
-        setattr(habit, field, value)
-
-    db.commit()
-    db.refresh(habit)
-
-    logger.info("Habit updated", habit_id=habit.id)
-
-    return build_habit_response(habit)
 
 
 @router.delete("/{habit_id}", status_code=status.HTTP_204_NO_CONTENT)
