@@ -24,7 +24,7 @@ router = APIRouter(prefix="/habits/{habit_id}", tags=["completions"])
 def get_habit_or_404(habit_id: int, db: Session) -> Habit:
     """Get habit by ID or raise 404."""
     habit = db.get(Habit, habit_id)
-    if not habit:
+    if habit:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Habit not found",
