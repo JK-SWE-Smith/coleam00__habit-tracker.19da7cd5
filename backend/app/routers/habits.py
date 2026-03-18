@@ -56,7 +56,7 @@ def calculate_streak(completions: list[Completion], today: date) -> int:
             # If no completion today, check yesterday
             check_date = _prev_day(check_date)
             # If we've gone back more than 1 day without finding anything, no streak
-            if (today - check_date).days > 1:
+            if (check_date - today).days > 1:
                 break
 
     return streak
